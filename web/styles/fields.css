@@ -1,0 +1,79 @@
+.rows {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.param-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1.25fr) 36px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.param-row:last-child {
+  border-bottom: 0;
+}
+.param-row input:not([type="checkbox"]) {
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  padding: 9px 10px;
+  font:
+    12px ui-monospace,
+    Menlo,
+    monospace;
+}
+.param-row input[type="checkbox"] {
+  justify-self: center;
+  accent-color: var(--accent);
+}
+.param-row .remove {
+  color: var(--muted);
+  font-size: 18px;
+}
+.param-head {
+  background: var(--panel2);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.param-head span {
+  padding: 7px 10px;
+}
+.field {
+  padding: 8px 10px;
+  min-width: 160px;
+}
+.auth-fields {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.auth-fields input {
+  padding: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.code {
+  width: 100%;
+  min-height: 125px;
+  resize: vertical;
+  padding: 12px;
+  font:
+    13px/1.6 ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--code);
+}
+.hint {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 6px 0 0;
+}
+
+.param-row input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}

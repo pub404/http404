@@ -1,0 +1,12 @@
+{
+  "name": "http404",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs --open",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

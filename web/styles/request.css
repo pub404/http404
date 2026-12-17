@@ -1,0 +1,95 @@
+.requestbar {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 11px;
+  padding: 7px;
+  display: flex;
+  gap: 8px;
+  margin-bottom: var(--section-gap);
+}
+.requestbar select {
+  width: 112px;
+  font-weight: 800;
+  color: var(--accent);
+  border: 0;
+  background: var(--panel2);
+  padding: 10px;
+}
+.requestbar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 10px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 13px;
+}
+.primary {
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 750;
+  border-radius: 8px;
+  padding: 10px 24px;
+  min-width: 110px;
+}
+.primary span {
+  margin-left: 10px;
+}
+.request-panel,
+.response {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 11px;
+  overflow: hidden;
+}
+.tabs {
+  display: flex;
+  gap: 20px;
+  padding: 0 var(--panel-padding);
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  overflow: auto;
+}
+.tabs > button {
+  padding: 11px 0;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 13px;
+}
+.tabs > button.active {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+.tabs b {
+  font-size: 10px;
+  background: var(--panel2);
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-left: 4px;
+}
+.tab {
+  padding: var(--panel-padding);
+}
+.hidden {
+  display: none !important;
+}
+.section-title {
+  font-size: 13px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.subtle {
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 12px;
+  padding: 4px 0;
+}
+#save {
+  color: var(--accent);
+  border-color: var(--accent);
+}

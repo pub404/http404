@@ -4,3 +4,6 @@
 .env*
 node_modules/
 *.log
+
+.wrangler/
+.dev.vars*

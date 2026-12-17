@@ -1,0 +1,127 @@
+.response {
+  margin-top: var(--section-gap);
+  --empty-height: clamp(150px, calc(100dvh - 620px), 280px);
+}
+.response-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px var(--panel-padding) 0;
+  gap: 12px;
+}
+.metrics {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.status {
+  font-weight: 750;
+  color: var(--accent);
+  background: var(--panel2);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.status.bad {
+  color: var(--bad);
+}
+.response-nav {
+  gap: 20px;
+}
+.response-actions {
+  display: flex;
+  gap: 14px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.response-content {
+  min-height: var(--empty-height);
+  max-height: 62vh;
+  overflow: auto;
+}
+.empty {
+  height: var(--empty-height);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: var(--muted);
+  gap: 7px;
+  text-align: center;
+  padding: 15px;
+}
+.empty strong {
+  color: var(--text);
+}
+.empty p {
+  margin: 0;
+  font-size: 12px;
+}
+.empty-icon {
+  font-size: 27px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 5px;
+}
+pre {
+  margin: 0;
+  padding: var(--panel-padding);
+  font:
+    13px/1.7 ui-monospace,
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--code);
+}
+.header-table {
+  width: 100%;
+  border-collapse: collapse;
+  font:
+    12px ui-monospace,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.header-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 10px var(--panel-padding);
+  max-width: 0;
+}
+.header-table td:first-child {
+  width: 33%;
+  color: var(--muted);
+}
+.error {
+  color: var(--bad);
+  padding: var(--panel-padding);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px 17px;
+  display: none;
+  box-shadow: 0 6px 22px #0003;
+}
+#toast.show {
+  display: block;
+}
+
+.response-actions button {
+  padding-inline: 0;
+}
+.empty p {
+  margin: 0;
+}

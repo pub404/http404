@@ -1,0 +1,126 @@
+.layout {
+  min-height: calc(100dvh - var(--header-height));
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+}
+aside {
+  position: sticky;
+  top: 0;
+  min-height: 310px;
+  align-self: start;
+  height: calc(100dvh - var(--header-height));
+  border-right: 1px solid var(--line);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+}
+.side-heading,
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: var(--muted);
+}
+.new {
+  width: 100%;
+  margin: 12px 0;
+  padding: 12px 10px;
+  text-align: left;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--accent);
+  font-weight: 650;
+}
+.new:hover,
+.outline:hover {
+  border-color: var(--accent);
+}
+.side-line {
+  border-bottom: 1px solid var(--line);
+  margin: 14px 0 20px;
+}
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.history-head button {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.history p,
+.side-footer {
+  font-size: 12px;
+  color: var(--muted);
+}
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.history button {
+  width: 100%;
+  text-align: left;
+  padding: 9px 7px;
+  border-radius: 7px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 12px;
+}
+.history button:hover {
+  background: var(--panel2);
+}
+.history button strong {
+  color: var(--accent);
+  font-size: 10px;
+  min-width: 40px;
+}
+.history button span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.side-footer {
+  margin-top: auto;
+  padding-top: 16px;
+}
+main {
+  padding: 20px clamp(20px, 2vw, 32px);
+  min-width: 0;
+  width: 100%;
+  margin: 0 auto;
+  align-self: start;
+}
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: var(--section-gap);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+h1 {
+  font-size: 24px;
+  letter-spacing: -0.9px;
+  line-height: 1.25;
+  margin: 5px 0 0;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+.outline {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 13px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}

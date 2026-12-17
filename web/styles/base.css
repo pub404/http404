@@ -1,0 +1,132 @@
+:root {
+  --panel-padding: 16px;
+  --section-gap: 16px;
+  --header-height: 64px;
+  color-scheme: dark;
+  --bg: #10141c;
+  --panel: #171d28;
+  --panel2: #1d2634;
+  --line: #2c3545;
+  --text: #e5e9f1;
+  --muted: #929fb3;
+  --accent: #70e1c4;
+  --ink: #091c19;
+  --code: #c6e2d9;
+  --bad: #ff9292;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+body.light {
+  color-scheme: light;
+  --bg: #eef2f6;
+  --panel: #fff;
+  --panel2: #f3f6fa;
+  --line: #d7deea;
+  --text: #202b3c;
+  --muted: #66758a;
+  --accent: #087f68;
+  --ink: white;
+  --code: #225447;
+  --bad: #a62d37;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+input,
+select,
+textarea {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline-offset: 2px;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+header {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  height: var(--header-height);
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+  background: var(--panel);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mark {
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 23px;
+  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.brand strong {
+  font-size: 20px;
+  letter-spacing: -0.7px;
+}
+.brand strong span {
+  color: var(--accent);
+}
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+}
+.local {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.local i {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.quiet {
+  color: var(--muted);
+  padding: 5px 8px;
+  border-radius: 5px;
+}
+.quiet:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--panel2);
+}

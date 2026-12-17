@@ -1,0 +1,144 @@
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside {
+    display: none;
+  }
+  main {
+    padding: 14px;
+  }
+  .requestbar select {
+    width: 85px;
+  }
+  .primary {
+    padding: 10px;
+    min-width: 70px;
+  }
+  .primary span {
+    display: none;
+  }
+  .metrics {
+    gap: 6px;
+  }
+  .tabs {
+    gap: 14px;
+  }
+  .response-top {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .topline {
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .workspace-tab {
+    min-width: 100px;
+  }
+  .workspace-tab .tab-label {
+    max-width: 100px;
+  }
+  :root {
+    --panel-padding: 12px;
+    --section-gap: 12px;
+  }
+  header {
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .local {
+    font-size: 10px;
+  }
+  .title-actions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(5, auto);
+    justify-content: stretch;
+    gap: 5px;
+  }
+  .title-actions button {
+    padding: 8px 3px;
+    white-space: nowrap;
+  }
+  .tabs {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tabs > button {
+    font-size: 12px;
+  }
+  .response {
+    --empty-height: clamp(150px, calc(100dvh - 650px), 220px);
+    position: relative;
+  }
+  .response-top {
+    display: block;
+  }
+  .metrics:not(:empty) {
+    margin-top: 8px;
+  }
+  .response-actions {
+    position: absolute;
+    top: 14px;
+    right: var(--panel-padding);
+    gap: 12px;
+  }
+  .requestbar {
+    flex-wrap: wrap;
+  }
+  .requestbar input {
+    flex: 1 1 100%;
+    order: -1;
+    padding: 10px;
+  }
+  .requestbar select {
+    width: auto;
+    flex: 1;
+  }
+  .section-title,
+  .auth-fields {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .auth-fields input {
+    width: 100%;
+    min-width: 0;
+  }
+  .metrics {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 400px) {
+  .local {
+    display: none;
+  }
+  #theme {
+    margin-left: auto;
+  }
+
+  .tabs {
+    column-gap: 9px;
+    row-gap: 0;
+  }
+  .tabs b {
+    padding: 1px 3px;
+    margin: 0;
+  }
+}
+
+@media (max-width: 350px) {
+  .title-actions button {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+  .tabs > button {
+    font-size: 11px;
+  }
+  .tabs {
+    column-gap: 6px;
+  }
+}

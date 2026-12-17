@@ -1,0 +1,114 @@
+.workspace-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 var(--section-gap);
+  min-width: 0;
+}
+.workspace-tabs #open-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+.workspace-tab {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 125px;
+  max-width: 235px;
+  gap: 2px;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  background: var(--panel);
+  color: var(--muted);
+  height: 40px;
+}
+.workspace-tab.selected {
+  border-color: var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.workspace-tab .select-tab {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  overflow: hidden;
+  padding: 7px 8px 7px 12px;
+  flex: 1;
+  min-width: 0;
+}
+.workspace-tab .tab-method {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.workspace-tab .tab-label {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+.workspace-tab .close-tab {
+  font-size: 18px;
+  padding: 3px 8px;
+  color: var(--muted);
+  line-height: 1;
+}
+.workspace-tab .close-tab:hover {
+  color: var(--bad);
+}
+.add-tab {
+  font-size: 23px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.add-tab:hover {
+  background: var(--panel2);
+}
+.title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.topline > div:first-child {
+  min-width: 0;
+}
+.topline h1 {
+  overflow-wrap: anywhere;
+}
+.rename-input {
+  width: min(360px, 100%);
+  font-size: 23px;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+.tab-running {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1s infinite alternate;
+  flex-shrink: 0;
+}
+@keyframes pulse {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}

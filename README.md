@@ -1,6 +1,6 @@
 # HTTP404
 
-[Try HTTP404](https://http404-4y0.pages.dev/) · [Portfolio](https://pub404.com/#open-source) · [MIT license](LICENSE)
+[Try HTTP404](https://http404.pub404.com/) · [Portfolio](https://pub404.com/#open-source) · [MIT license](LICENSE)
 
 A REST client for the browser and macOS. Open multiple requests, edit headers and parameters, send JSON or form data, inspect responses, and copy a request as cURL.
 
@@ -20,22 +20,31 @@ The browser stores one AES-256-GCM encrypted collection in local storage, using 
 
 There is no account, sync or passphrase recovery. Clearing site data removes saved entries. Browser profiles, the hosted site and the local app have separate storage. Encryption at rest cannot protect an unlocked page from malicious extensions, compromised scripts or someone using your device.
 
+Saved requests are scoped to a browser origin. If you used the [original Pages URL](https://http404-4y0.pages.dev/), open it in the same browser profile to access those entries. To move a request, re-enter its URL and parameters on the new site and save it there.
+
 ## Run locally
 
 Install Node.js 18 or newer. No npm dependencies are required.
 
 - **Mac app** — With Xcode Command Line Tools installed, run `./build.sh` once. Open **HTTP404.app** and click **Start** to launch Chrome. **Stop** or closing the controller shuts down the local server. Rebuild after source edits.
 - **Other systems** — Run `node server.mjs --open`. Use Ctrl+C to stop.
-- **Tests** — Run `node --test test.mjs`.
+- **Tests** — Run `node --test`.
 
 The local Node server listens on 127.0.0.1:4040, checks the origin and a session token, and forwards requests from your computer. Keep it private. Do not expose it through a public tunnel.
 
-## Source
+## Code map
 
-- `Controller.swift` manages the Mac window and server lifecycle.
-- `server.mjs` serves the desktop UI and forwards local requests.
-- `web/index.html`, `web/style.css` and `web/app.js` implement the workspace.
-- `web/transport.js` selects browser or desktop networking.
-- `web/vault.js` handles encrypted local saves.
+| Start here | Responsibility |
+| --- | --- |
+| `web/app.js` | Connects the editor, tabs, history and response views. Each tab owns its draft. |
+| `web/draft.js`, `web/request.js`, `web/curl.js` | Create drafts, build HTTP requests and format shell commands. |
+| `web/transport.js` | Selects browser or local networking. |
+| `web/vault/` | Separates template fields, encryption, persistence and dialog controls. |
+| `web/styles/` | Shared tokens in `base.css`, component styles and mobile overrides. |
+| `server.mjs`, `server/` | Start the loopback server, validate local requests and forward them. |
+| `mac/` | Launch AppKit, manage the window and control Node. |
+| `tests/` | Exercise request construction, encrypted templates and local HTTP forwarding. |
+
+Run `npm test` before submitting changes. The integration tests use temporary loopback ports.
 
 For static hosting, deploy only `web/` to a dedicated HTTPS origin. Cloudflare Pages reads `web/_headers`. Configure equivalent headers if using another host.

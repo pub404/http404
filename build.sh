@@ -1,11 +1,14 @@
 #!/bin/bash
-set -eu
+set -euo pipefail
 cd "$(dirname "$0")"
+
 app="HTTP404.app"
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp Info.plist "$app/Contents/"
-cp server.mjs "$app/Contents/Resources/"
-mkdir -p "$app/Contents/Resources/web"
-cp web/*.js web/*.html web/*.css "$app/Contents/Resources/web/"
-swiftc -O Controller.swift -o "$app/Contents/MacOS/HTTP404"
+contents="$app/Contents"
+resources="$contents/Resources"
+
+mkdir -p "$contents/MacOS" "$resources"
+cp Info.plist "$contents/"
+cp server.mjs package.json "$resources/"
+cp -R server web "$resources/"
+swiftc -O mac/*.swift -o "$contents/MacOS/HTTP404"
 codesign --force --sign - "$app"

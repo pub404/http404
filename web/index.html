@@ -4,21 +4,30 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>HTTP404 · REST Client</title>
-    <link rel="stylesheet" href="/style.css" />
-    <script defer src="/transport.js"></script>
-    <script defer src="/app.js"></script>
-    <script defer src="/vault.js"></script>
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="/styles/layout.css" />
+    <link rel="stylesheet" href="/styles/request.css" />
+    <link rel="stylesheet" href="/styles/fields.css" />
+    <link rel="stylesheet" href="/styles/response.css" />
+    <link rel="stylesheet" href="/styles/tabs.css" />
+    <link rel="stylesheet" href="/styles/vault.css" />
+    <link rel="stylesheet" href="/styles/mobile.css" />
+    <script type="module" src="/app.js"></script>
   </head>
   <body>
     <header>
       <div class="brand">
         <div class="mark">↗</div>
         <div>
-          <strong>HTTP<span>404</span></strong
-          ><small>REST API client</small>
+          <!-- prettier-ignore -->
+          <strong>HTTP<span>404</span></strong>
+          <small>REST API client</small>
         </div>
       </div>
-      <div class="local"><i></i> Browser · CORS applies</div>
+      <div class="local">
+        <i></i>
+        Browser · CORS applies
+      </div>
       <button id="theme" class="quiet" title="Toggle theme">☀</button>
     </header>
     <div class="layout">
@@ -27,27 +36,22 @@
         <button class="new" id="new">＋ New request</button>
         <div class="side-line"></div>
         <div class="side-heading history-head">
-          HISTORY <button id="clear" class="quiet">Clear</button>
+          HISTORY
+          <button id="clear" class="quiet">Clear</button>
         </div>
         <div id="history" class="history">
           <p>Requests you send will appear here.</p>
         </div>
         <div class="side-footer">
-          Requests run from your computer.<br />Tabs and history are cleared
-          when you reload.
+          Requests run from your computer.
+          <br />
+          Tabs and history are cleared when you reload.
         </div>
       </aside>
       <main>
         <div class="workspace-tabs" aria-label="Open requests">
           <div id="open-tabs" role="tablist"></div>
-          <button
-            class="add-tab"
-            id="add-tab"
-            title="New request tab"
-            aria-label="New request tab"
-          >
-            +
-          </button>
+          <button class="add-tab" id="add-tab" title="New request tab" aria-label="New request tab">+</button>
         </div>
         <div class="topline">
           <div>
@@ -55,11 +59,11 @@
             <h1 id="request-title">New request</h1>
           </div>
           <div class="title-actions">
-            <button class="outline" id="save">Save</button
-            ><button class="outline" id="saved">Saved</button
-            ><button id="rename-tab" class="outline">Rename</button
-            ><button id="duplicate-tab" class="outline">Duplicate</button
-            ><button id="copycurl" class="outline">Copy cURL</button>
+            <button class="outline" id="save">Save</button>
+            <button class="outline" id="saved">Saved</button>
+            <button id="rename-tab" class="outline">Rename</button>
+            <button id="duplicate-tab" class="outline">Duplicate</button>
+            <button id="copycurl" class="outline">Copy cURL</button>
           </div>
         </div>
         <div class="requestbar">
@@ -70,44 +74,51 @@
             <option>PATCH</option>
             <option>DELETE</option>
             <option>HEAD</option>
-            <option>OPTIONS</option></select
-          ><input
+            <option>OPTIONS</option>
+          </select>
+          <input
             autocomplete="off"
             spellcheck="false"
             id="url"
             aria-label="Request URL"
             placeholder="https://api.example.com/resource"
             value="https://jsonplaceholder.typicode.com/posts/1"
-          /><button id="send" class="primary">Send <span>↗</span></button>
+          />
+          <button id="send" class="primary">
+            Send
+            <span>↗</span>
+          </button>
         </div>
         <div class="request-panel">
           <nav class="tabs" id="request-tabs">
             <button data-tab="params" class="active">
-              Parameters <b id="params-count">0</b></button
-            ><button data-tab="headers">
-              Headers <b id="headers-count">0</b></button
-            ><button data-tab="auth">Authorization</button
-            ><button data-tab="body">Body</button>
+              Parameters
+              <b id="params-count">0</b>
+            </button>
+            <button data-tab="headers">
+              Headers
+              <b id="headers-count">0</b>
+            </button>
+            <button data-tab="auth">Authorization</button>
+            <button data-tab="body">Body</button>
           </nav>
           <section id="params" class="tab">
             <div class="section-title">
-              Query parameters<button class="subtle" data-add="params">
-                ＋ Add parameter
-              </button>
+              Query parameters
+              <button class="subtle" data-add="params">＋ Add parameter</button>
             </div>
             <div id="params-rows" class="rows"></div>
           </section>
           <section id="headers" class="tab hidden">
             <div class="section-title">
-              Request headers<button class="subtle" data-add="headers">
-                ＋ Add header
-              </button>
+              Request headers
+              <button class="subtle" data-add="headers">＋ Add header</button>
             </div>
             <div id="headers-rows" class="rows"></div>
           </section>
           <section id="auth" class="tab hidden">
             <div class="section-title">Authorization type</div>
-            <select id="auth-type" class="field">
+            <select aria-label="Authorization type" id="auth-type" class="field">
               <option value="none">No authentication</option>
               <option value="bearer">Bearer token</option>
               <option value="basic">Basic authentication</option>
@@ -116,7 +127,8 @@
           </section>
           <section id="body" class="tab hidden">
             <div class="section-title">
-              Request body<select id="body-type" class="field">
+              Request body
+              <select aria-label="Request body format" id="body-type" class="field">
                 <option value="none">None</option>
                 <option value="json">JSON</option>
                 <option value="text">Raw text</option>
@@ -125,6 +137,7 @@
             </div>
             <textarea
               id="body-value"
+              aria-label="Request body"
               class="code"
               placeholder='{ "name": "example" }'
               disabled
@@ -139,21 +152,15 @@
             <div id="metrics" class="metrics"></div>
           </div>
           <nav class="tabs response-nav" id="response-tabs">
-            <button data-response="pretty" class="active">Pretty</button
-            ><button data-response="raw">Raw</button
-            ><button data-response="headers">Headers</button>
+            <button data-response="pretty" class="active">Pretty</button>
+            <button data-response="raw">Raw</button>
+            <button data-response="headers">Headers</button>
             <div class="response-actions">
-              <button id="copy" class="quiet" disabled>Copy</button
-              ><button id="download" class="quiet" disabled>Download</button>
+              <button id="copy" class="quiet" disabled>Copy</button>
+              <button id="download" class="quiet" disabled>Download</button>
             </div>
           </nav>
-          <div id="response-content" class="response-content">
-            <div class="empty">
-              <div class="empty-icon">↳</div>
-              <strong>No response yet</strong>
-              <p>Send your first request to inspect its response.</p>
-            </div>
-          </div>
+          <div id="response-content" class="response-content"></div>
         </div>
       </main>
     </div>
@@ -162,24 +169,18 @@
       <h2 id="vault-title">Saved requests</h2>
       <p id="explain"></p>
       <form id="unlock" autocomplete="off">
-        <label id="label"
-          >Request name<input id="entry" maxlength="100" autocomplete="off"
-        /></label>
-        <label
-          >Passphrase<input
-            type="password"
-            id="pass"
-            autocomplete="off"
-            required
-            minlength="12"
-            placeholder="12+ characters"
-        /></label>
-        <label id="repeat"
-          >Confirm passphrase<input
-            type="password"
-            id="confirm-pass"
-            autocomplete="off"
-        /></label>
+        <label id="label">
+          Request name
+          <input id="entry" maxlength="100" autocomplete="off" />
+        </label>
+        <label>
+          Passphrase
+          <input type="password" id="pass" autocomplete="off" required minlength="12" placeholder="12+ characters" />
+        </label>
+        <label id="repeat">
+          Confirm passphrase
+          <input type="password" id="confirm-pass" autocomplete="off" />
+        </label>
         <button class="primary" id="proceed">Unlock</button>
       </form>
       <div id="items"></div>

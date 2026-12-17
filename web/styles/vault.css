@@ -1,0 +1,51 @@
+#vault {
+  width: min(440px, 94vw);
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 20px 70px #0005;
+}
+#vault::backdrop {
+  background: #060a13aa;
+}
+#vault h2 {
+  margin: 0;
+  font-size: 22px;
+}
+#explain {
+  color: var(--muted);
+  line-height: 1.55;
+}
+#vault input {
+  display: block;
+  width: 100%;
+  margin: 6px 0 16px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+#vault label:not([hidden]) {
+  display: block;
+}
+#vault [hidden] {
+  display: none;
+}
+#problem {
+  color: var(--bad);
+}
+.saved-row {
+  display: flex;
+  gap: 12px;
+  margin: 10px 0;
+}
+.saved-row .outline {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
