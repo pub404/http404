@@ -31,7 +31,8 @@
 }
 .response-actions {
   display: flex;
-  gap: 14px;
+  gap: 2px;
+  margin-right: -8px;
   margin-left: auto;
   white-space: nowrap;
 }
@@ -117,11 +118,4 @@ pre {
 }
 #toast.show {
   display: block;
-}
-
-.response-actions button {
-  padding-inline: 0;
-}
-.empty p {
-  margin: 0;
 }

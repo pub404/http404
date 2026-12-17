@@ -61,21 +61,25 @@
           <div class="title-actions">
             <button class="outline" id="save">Save</button>
             <button class="outline" id="saved">Saved</button>
-            <button id="rename-tab" class="outline">Rename</button>
-            <button id="duplicate-tab" class="outline">Duplicate</button>
-            <button id="copycurl" class="outline">Copy cURL</button>
+            <div class="edit-actions">
+              <button id="rename-tab" class="outline">Rename</button>
+              <button id="duplicate-tab" class="outline">Duplicate</button>
+              <button id="copycurl" class="outline">Copy cURL</button>
+            </div>
           </div>
         </div>
         <div class="requestbar">
-          <select id="method" aria-label="HTTP method">
-            <option>GET</option>
-            <option>POST</option>
-            <option>PUT</option>
-            <option>PATCH</option>
-            <option>DELETE</option>
-            <option>HEAD</option>
-            <option>OPTIONS</option>
-          </select>
+          <div class="dropdown">
+            <select id="method" aria-label="HTTP method">
+              <option>GET</option>
+              <option>POST</option>
+              <option>PUT</option>
+              <option>PATCH</option>
+              <option>DELETE</option>
+              <option>HEAD</option>
+              <option>OPTIONS</option>
+            </select>
+          </div>
           <input
             autocomplete="off"
             spellcheck="false"
@@ -117,23 +121,29 @@
             <div id="headers-rows" class="rows"></div>
           </section>
           <section id="auth" class="tab hidden">
-            <div class="section-title">Authorization type</div>
-            <select aria-label="Authorization type" id="auth-type" class="field">
-              <option value="none">No authentication</option>
-              <option value="bearer">Bearer token</option>
-              <option value="basic">Basic authentication</option>
-            </select>
+            <div class="section-title">
+              Authorization type
+              <div class="dropdown">
+                <select aria-label="Authorization type" id="auth-type">
+                  <option value="none">No authentication</option>
+                  <option value="bearer">Bearer token</option>
+                  <option value="basic">Basic authentication</option>
+                </select>
+              </div>
+            </div>
             <div id="auth-fields" class="auth-fields"></div>
           </section>
           <section id="body" class="tab hidden">
             <div class="section-title">
               Request body
-              <select aria-label="Request body format" id="body-type" class="field">
-                <option value="none">None</option>
-                <option value="json">JSON</option>
-                <option value="text">Raw text</option>
-                <option value="form">Form URL-encoded</option>
-              </select>
+              <div class="dropdown">
+                <select aria-label="Request body format" id="body-type">
+                  <option value="none">None</option>
+                  <option value="json">JSON</option>
+                  <option value="text">Raw text</option>
+                  <option value="form">Form URL-encoded</option>
+                </select>
+              </div>
             </div>
             <textarea
               id="body-value"
@@ -181,11 +191,13 @@
           Confirm passphrase
           <input type="password" id="confirm-pass" autocomplete="off" />
         </label>
-        <button class="primary" id="proceed">Unlock</button>
       </form>
       <div id="items"></div>
       <p role="alert" id="problem"></p>
-      <button class="outline" id="dismiss">Close</button>
+      <div class="dialog-actions">
+        <button class="outline" id="dismiss">Close</button>
+        <button class="primary" type="submit" form="unlock" id="proceed">Unlock</button>
+      </div>
     </dialog>
   </body>
 </html>

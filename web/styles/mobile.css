@@ -8,9 +8,7 @@
   main {
     padding: 14px;
   }
-  .requestbar select {
-    width: 85px;
-  }
+
   .primary {
     padding: 10px;
     min-width: 70px;
@@ -31,11 +29,28 @@
 
 @media (max-width: 600px) {
   .topline {
-    align-items: flex-start;
-    gap: 8px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px 8px;
   }
-
+  .title-actions {
+    display: contents;
+  }
+  .edit-actions {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .title-actions button {
+    padding: 8px 12px;
+    min-height: 38px;
+    white-space: nowrap;
+  }
+  .topline h1 {
+    font-size: 21px;
+  }
   .workspace-tab {
     min-width: 100px;
   }
@@ -53,20 +68,9 @@
   .local {
     font-size: 10px;
   }
-  .title-actions {
-    display: grid;
-    width: 100%;
-    grid-template-columns: repeat(5, auto);
-    justify-content: stretch;
-    gap: 5px;
-  }
-  .title-actions button {
-    padding: 8px 3px;
-    white-space: nowrap;
-  }
   .tabs {
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 10px;
+    flex-wrap: nowrap;
   }
   .tabs > button {
     font-size: 12px;
@@ -85,7 +89,7 @@
     position: absolute;
     top: 14px;
     right: var(--panel-padding);
-    gap: 12px;
+    gap: 0;
   }
   .requestbar {
     flex-wrap: wrap;
@@ -93,19 +97,34 @@
   .requestbar input {
     flex: 1 1 100%;
     order: -1;
-    padding: 10px;
+    padding: 10px 14px;
+    background: var(--bg);
   }
-  .requestbar select {
-    width: auto;
+  .requestbar .dropdown {
     flex: 1;
   }
+  #send {
+    min-width: 96px;
+  }
+  .section-title .dropdown {
+    width: 100%;
+  }
+
+  #vault {
+    padding: 18px;
+  }
+  .dialog-actions .primary {
+    min-width: 0;
+    padding: 10px 14px;
+  }
+
   .section-title,
   .auth-fields {
     gap: 8px;
     flex-wrap: wrap;
   }
   .auth-fields input {
-    width: 100%;
+    flex-basis: 100%;
     min-width: 0;
   }
   .metrics {
@@ -126,19 +145,30 @@
   }
   .tabs b {
     padding: 1px 3px;
+    min-width: 14px;
+    height: 15px;
     margin: 0;
   }
 }
 
 @media (max-width: 350px) {
   .title-actions button {
-    font-size: 11px;
-    padding-inline: 1px;
+    padding-inline: 9px;
+  }
+  .tabs b {
+    min-width: 12px;
+    padding: 0 2px;
   }
   .tabs > button {
     font-size: 11px;
   }
   .tabs {
-    column-gap: 6px;
+    column-gap: 7px;
+  }
+}
+@media (max-width: 400px) {
+  .param-row input:not([type="checkbox"]),
+  .param-head span {
+    padding-inline: 7px;
   }
 }

@@ -25,7 +25,7 @@ aside {
 .new {
   width: 100%;
   margin: 12px 0;
-  padding: 12px 10px;
+  padding: 12px 14px;
   text-align: left;
   background: var(--panel2);
   border: 1px solid var(--line);
@@ -39,7 +39,7 @@ aside {
 }
 .side-line {
   border-bottom: 1px solid var(--line);
-  margin: 14px 0 20px;
+  margin: 8px 0 14px;
 }
 .history-head {
   display: flex;
@@ -47,6 +47,7 @@ aside {
   justify-content: space-between;
 }
 .history-head button {
+  margin-right: -8px;
   font-size: 11px;
   letter-spacing: 0;
 }
@@ -64,6 +65,7 @@ aside {
   overflow: auto;
 }
 .history button {
+  flex-shrink: 0;
   width: 100%;
   text-align: left;
   padding: 9px 7px;

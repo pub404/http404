@@ -2,25 +2,27 @@
   border: 1px solid var(--line);
   background: var(--panel);
   border-radius: 11px;
-  padding: 7px;
+  padding: 8px;
   display: flex;
   gap: 8px;
   margin-bottom: var(--section-gap);
 }
+.requestbar .dropdown {
+  flex: 0 0 124px;
+  color: var(--accent);
+}
 .requestbar select {
-  width: 112px;
   font-weight: 800;
   color: var(--accent);
   border: 0;
   background: var(--panel2);
-  padding: 10px;
 }
 .requestbar input {
   flex: 1;
   min-width: 0;
   border: 0;
   background: transparent;
-  padding: 10px;
+  padding: 10px 8px;
   font-family: ui-monospace, Menlo, monospace;
   font-size: 13px;
 }
@@ -32,9 +34,17 @@
   padding: 10px 24px;
   min-width: 110px;
 }
-.primary span {
-  margin-left: 10px;
+#send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
 }
+#send span {
+  line-height: 1;
+}
+
 .request-panel,
 .response {
   border: 1px solid var(--line);
@@ -63,6 +73,12 @@
   color: var(--accent);
 }
 .tabs b {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  line-height: 1;
+  min-width: 18px;
+  height: 18px;
   font-size: 10px;
   background: var(--panel2);
   padding: 2px 6px;
@@ -87,7 +103,9 @@
   font-weight: 600;
   color: var(--accent);
   font-size: 12px;
-  padding: 4px 0;
+  padding: 6px 8px;
+  margin-right: -8px;
+  border-radius: 6px;
 }
 #save {
   color: var(--accent);

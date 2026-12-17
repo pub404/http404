@@ -58,7 +58,13 @@
 }
 .workspace-tab .close-tab {
   font-size: 18px;
-  padding: 3px 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0;
+  margin-right: 2px;
   color: var(--muted);
   line-height: 1;
 }
@@ -73,10 +79,16 @@
   height: 33px;
   flex-shrink: 0;
   color: var(--accent);
-  margin-bottom: 4px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  padding: 0;
 }
 .add-tab:hover {
   background: var(--panel2);
+}
+.edit-actions {
+  display: contents;
 }
 .title-actions {
   display: flex;

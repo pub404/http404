@@ -1,6 +1,6 @@
 #vault {
   width: min(440px, 94vw);
-  padding: 26px;
+  padding: 24px;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--panel);
@@ -43,9 +43,20 @@
   margin: 10px 0;
 }
 .saved-row .outline {
+  min-width: 0;
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: left;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+#unlock[hidden] ~ .dialog-actions #proceed,
+#problem:empty {
+  display: none;
 }

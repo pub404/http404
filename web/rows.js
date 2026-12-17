@@ -22,11 +22,11 @@ function rowControls(row, isHeader, updateCount, removeRow) {
     row.enabled = enabled.checked;
     updateCount();
   };
-  const key = cell("Key", row.key, isHeader ? "Content-Type" : "Parameter", (value) => {
+  const key = cell("Key", row.key, isHeader ? "Accept" : "Key", (value) => {
     row.key = value;
     updateCount();
   });
-  const value = cell("Value", row.value, isHeader ? "application/json" : "Value", (text) => {
+  const value = cell("Value", row.value, isHeader ? "text/plain" : "Value", (text) => {
     row.value = text;
   });
   const remove = element("button", "remove", "×");
