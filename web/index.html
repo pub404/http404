@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-mode="web">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTTP404 · REST Client</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/transport.js"></script>
+    <script defer src="/app.js"></script>
+    <script defer src="/vault.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="mark">↗</div>
+        <div>
+          <strong>HTTP<span>404</span></strong
+          ><small>REST API client</small>
+        </div>
+      </div>
+      <div class="local"><i></i> Browser · CORS applies</div>
+      <button id="theme" class="quiet" title="Toggle theme">☀</button>
+    </header>
+    <div class="layout">
+      <aside>
+        <div class="side-heading">WORKSPACE</div>
+        <button class="new" id="new">＋ New request</button>
+        <div class="side-line"></div>
+        <div class="side-heading history-head">
+          HISTORY <button id="clear" class="quiet">Clear</button>
+        </div>
+        <div id="history" class="history">
+          <p>Requests you send will appear here.</p>
+        </div>
+        <div class="side-footer">
+          Requests run from your computer.<br />Tabs and history are cleared
+          when you reload.
+        </div>
+      </aside>
+      <main>
+        <div class="workspace-tabs" aria-label="Open requests">
+          <div id="open-tabs" role="tablist"></div>
+          <button
+            class="add-tab"
+            id="add-tab"
+            title="New request tab"
+            aria-label="New request tab"
+          >
+            +
+          </button>
+        </div>
+        <div class="topline">
+          <div>
+            <div class="eyebrow">REQUEST BUILDER</div>
+            <h1 id="request-title">New request</h1>
+          </div>
+          <div class="title-actions">
+            <button class="outline" id="save">Save</button
+            ><button class="outline" id="saved">Saved</button
+            ><button id="rename-tab" class="outline">Rename</button
+            ><button id="duplicate-tab" class="outline">Duplicate</button
+            ><button id="copycurl" class="outline">Copy cURL</button>
+          </div>
+        </div>
+        <div class="requestbar">
+          <select id="method" aria-label="HTTP method">
+            <option>GET</option>
+            <option>POST</option>
+            <option>PUT</option>
+            <option>PATCH</option>
+            <option>DELETE</option>
+            <option>HEAD</option>
+            <option>OPTIONS</option></select
+          ><input
+            autocomplete="off"
+            spellcheck="false"
+            id="url"
+            aria-label="Request URL"
+            placeholder="https://api.example.com/resource"
+            value="https://jsonplaceholder.typicode.com/posts/1"
+          /><button id="send" class="primary">Send <span>↗</span></button>
+        </div>
+        <div class="request-panel">
+          <nav class="tabs" id="request-tabs">
+            <button data-tab="params" class="active">
+              Parameters <b id="params-count">0</b></button
+            ><button data-tab="headers">
+              Headers <b id="headers-count">0</b></button
+            ><button data-tab="auth">Authorization</button
+            ><button data-tab="body">Body</button>
+          </nav>
+          <section id="params" class="tab">
+            <div class="section-title">
+              Query parameters<button class="subtle" data-add="params">
+                ＋ Add parameter
+              </button>
+            </div>
+            <div id="params-rows" class="rows"></div>
+          </section>
+          <section id="headers" class="tab hidden">
+            <div class="section-title">
+              Request headers<button class="subtle" data-add="headers">
+                ＋ Add header
+              </button>
+            </div>
+            <div id="headers-rows" class="rows"></div>
+          </section>
+          <section id="auth" class="tab hidden">
+            <div class="section-title">Authorization type</div>
+            <select id="auth-type" class="field">
+              <option value="none">No authentication</option>
+              <option value="bearer">Bearer token</option>
+              <option value="basic">Basic authentication</option>
+            </select>
+            <div id="auth-fields" class="auth-fields"></div>
+          </section>
+          <section id="body" class="tab hidden">
+            <div class="section-title">
+              Request body<select id="body-type" class="field">
+                <option value="none">None</option>
+                <option value="json">JSON</option>
+                <option value="text">Raw text</option>
+                <option value="form">Form URL-encoded</option>
+              </select>
+            </div>
+            <textarea
+              id="body-value"
+              class="code"
+              placeholder='{ "name": "example" }'
+              disabled
+              spellcheck="false"
+            ></textarea>
+            <p class="hint">GET and HEAD requests are sent without a body.</p>
+          </section>
+        </div>
+        <div class="response">
+          <div class="response-top">
+            <h2>Response</h2>
+            <div id="metrics" class="metrics"></div>
+          </div>
+          <nav class="tabs response-nav" id="response-tabs">
+            <button data-response="pretty" class="active">Pretty</button
+            ><button data-response="raw">Raw</button
+            ><button data-response="headers">Headers</button>
+            <div class="response-actions">
+              <button id="copy" class="quiet" disabled>Copy</button
+              ><button id="download" class="quiet" disabled>Download</button>
+            </div>
+          </nav>
+          <div id="response-content" class="response-content">
+            <div class="empty">
+              <div class="empty-icon">↳</div>
+              <strong>No response yet</strong>
+              <p>Send your first request to inspect its response.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div id="toast" role="status"></div>
+    <dialog id="vault" aria-labelledby="vault-title">
+      <h2 id="vault-title">Saved requests</h2>
+      <p id="explain"></p>
+      <form id="unlock" autocomplete="off">
+        <label id="label"
+          >Request name<input id="entry" maxlength="100" autocomplete="off"
+        /></label>
+        <label
+          >Passphrase<input
+            type="password"
+            id="pass"
+            autocomplete="off"
+            required
+            minlength="12"
+            placeholder="12+ characters"
+        /></label>
+        <label id="repeat"
+          >Confirm passphrase<input
+            type="password"
+            id="confirm-pass"
+            autocomplete="off"
+        /></label>
+        <button class="primary" id="proceed">Unlock</button>
+      </form>
+      <div id="items"></div>
+      <p role="alert" id="problem"></p>
+      <button class="outline" id="dismiss">Close</button>
+    </dialog>
+  </body>
+</html>
